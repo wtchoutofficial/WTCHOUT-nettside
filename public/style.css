@@ -42,13 +42,13 @@ nav :focus-visible{outline:0;text-decoration:underline;text-underline-offset:7px
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* the ring: the whole start page, or a small way home at the top */
-.ring{--d:min(128vh,165vw);position:fixed;z-index:5;left:50%;top:48%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transition:transform 1.3s var(--ease);border-radius:50%;mix-blend-mode:screen}
+.ring{--d:min(128vh,165vw);position:fixed;z-index:5;left:50%;top:48%;top:48dvh;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transition:transform 1.3s var(--ease);border-radius:50%;mix-blend-mode:screen}
 .ring video{clip-path:circle(50%)}
 .ring video,#silk{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
 #silk{inset:-20%;width:140%;height:140%;opacity:0;pointer-events:none}#silk.on{opacity:1}
 #light{position:absolute;inset:0;will-change:transform;animation:rise 2.4s ease-out backwards}
 @keyframes rise{from{opacity:0}}
-body:not([data-view=home]) .ring{transform:translateY(calc(44px - 48vh)) scale(calc(1/var(--shrink,9)))}
+body:not([data-view=home]) .ring{transform:translateY(calc(44px - 48vh)) scale(calc(1/var(--shrink,9)));transform:translateY(calc(44px - 48dvh)) scale(calc(1/var(--shrink,9)))}
 body[data-view=home] .ring{pointer-events:none}
 body[data-view=home]{touch-action:none}
 
@@ -58,15 +58,18 @@ section.on{opacity:1;visibility:visible;transition:opacity .8s .55s}
 #v-home{display:grid;place-items:center;padding:0 0 4vh;z-index:6;pointer-events:none;overflow:hidden}
 h1{font-weight:500;font-size:min(8vh,9vw);letter-spacing:-.055em;line-height:1;transform:translate(.1em,.12em)}
 
-nav{position:fixed;z-index:10;inset:auto 0 0;display:flex;justify-content:space-between;padding:12px var(--g) 14px;background:linear-gradient(#0000,#000 34%);padding-top:34px}
+nav{position:fixed;z-index:10;inset:auto 0 0;display:flex;justify-content:center;gap:clamp(24px,8vw,64px);padding:12px var(--g) 14px;background:linear-gradient(#0000,#000 34%);padding-top:34px}
 body[data-view=home] nav{background:none}
 nav>*{min-height:44px;display:flex;align-items:center;transition:color .3s}
 body:not([data-view=home]) nav a:not(.on){color:var(--dim)}
 nav a:hover,#play:hover{color:var(--ink)!important}
-#play{gap:10px;min-width:78px}#play svg{height:14px;width:auto;flex:none}#play path{transition:opacity .25s,transform .5s var(--ease);transform-origin:center}
+/* Play sits above the menu on the start page only, so the menu is the same everywhere */
+#play{position:fixed;z-index:10;left:50%;bottom:96px;translate:-50% 0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:78px;transition:color .3s,opacity .5s .4s,visibility 0s}
+body:not([data-view=home]) #play{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#play svg{height:14px;width:auto;flex:none}#play path{transition:opacity .25s,transform .5s var(--ease);transform-origin:center}
 #play .stop,#play.on .go{opacity:0;transform:scale(.6)}#play.on .stop{opacity:1;transform:none}
 #play.wait svg{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{opacity:.3}}
-nav #play:focus-visible{outline:1.5px solid;outline-offset:-2px;border-radius:4px}
+#play:focus-visible{outline:1.5px solid;outline-offset:-2px;border-radius:4px}
 
 /* covers slip away under the small ring instead of through it */
 #v-music{padding:0;scroll-padding:16vh 0 12vh;-webkit-mask:linear-gradient(#0000 78px,#000 100px);mask:linear-gradient(#0000 78px,#000 100px)}
@@ -153,10 +156,14 @@ body[data-view=info] nav a:not(.on){color:#f2f1efd0}
 #v-booking p .sr{min-height:0;display:block}
 
 @media(max-width:600px){
-  .ring{--d:172vw;top:46%}
-  body:not([data-view=home]) .ring{transform:translateY(calc(42px - 46vh)) scale(calc(1/var(--shrink,9)))}
+  .ring{--d:172vw;top:46%;top:46dvh}
+  body:not([data-view=home]) .ring{transform:translateY(calc(56px - 46vh)) scale(calc(1/var(--shrink,9)));transform:translateY(calc(56px - 46dvh)) scale(calc(1/var(--shrink,9)))}
   #v-home{padding-bottom:8vh}h1{font-size:12.4vw}
-  nav{gap:8px;font-size:15px}nav a span{display:none}#play{gap:7px;min-width:64px}
+  /* the small ring floats on its own: covers, words and photos pass behind it */
+  #v-music,#v-links,#v-song{-webkit-mask:none;mask:none}
+  #v-info:before{display:none}
+  figure>div:after{background:linear-gradient(#0000 52%,#00000080)}
+  nav{font-size:15px}nav a span{display:none}#play{gap:7px;min-width:64px}
   .covers article,.covers article+article{padding:112px var(--g) 8vh}.covers article+article{padding-top:8vh}
   .covers a{display:block}
   .covers a>div{position:static;text-align:left;margin-top:22px}
@@ -173,7 +180,7 @@ body[data-view=info] nav a:not(.on){color:#f2f1efd0}
   #v-booking li a{display:block;padding:0 0 26px}#v-booking strong{display:block;font-size:19vw;color:var(--ink)}#v-booking li span{display:block;padding:6px 0 0}
 }
 @media(max-width:600px){#v-song{display:block;padding-bottom:110px}#song{display:block;padding:8px 0 0}#song h2{font-size:12.5vw;margin:22px 0 24px}#song h2 small{margin-left:0}}
-@media(max-width:374px){nav{font-size:14px;gap:6px}}
+@media(max-width:374px){nav{font-size:14px;gap:20px}}
 @media(prefers-reduced-motion:reduce){.ring,section,section.on{transition-duration:.01s;transition-delay:0s}#light{animation:none}}
 
 /* the pointer is a small ring; it fills in over anything you can click */

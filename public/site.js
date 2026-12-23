@@ -92,8 +92,10 @@ let ctx,an,lo,gain,wave,on=false,busy=false,avg=0,sway=0,lvl=0,bass=0,mix=0,idle
 btn.onclick=async()=>{if(busy)return;busy=true;try{
  if(!ctx){btn.classList.add('wait');ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();const d=await(await fetch('track.mp3')).arrayBuffer(),buf=await new Promise((r,j)=>ctx.decodeAudioData(d,r,j));
   const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopEnd=Math.min(END,buf.duration);an=ctx.createAnalyser();an.fftSize=2048;lo=ctx.createAnalyser();lo.fftSize=2048;const lp=ctx.createBiquadFilter();lp.frequency.value=100;s.connect(lp).connect(lo);gain=ctx.createGain();gain.gain.value=0;s.connect(an).connect(gain).connect(ctx.destination);wave=new Uint8Array(2048);s.start();if(!calm)requestAnimationFrame(beat)}
- on=!on;clearTimeout(idle);if(on)ctx.resume();else idle=setTimeout(()=>ctx.suspend(),900); // pause keeps the place in the track
+ on=!on&&document.body.dataset.view==='home';clearTimeout(idle);if(on)ctx.resume();else idle=setTimeout(()=>ctx.suspend(),900); // pause keeps the place in the track
  gain.gain.setTargetAtTime(on?.9:0,ctx.currentTime,.2);face()}catch(e){ctx=null;on=false;face()}busy=false};
+// the track belongs to the start page: leaving it pauses, and Play there picks up where it stopped
+addEventListener('hashchange',()=>{if(!on||!ctx||document.body.dataset.view==='home')return;on=false;clearTimeout(idle);idle=setTimeout(()=>ctx.suspend(),900);gain.gain.setTargetAtTime(0,ctx.currentTime,.2);face()});
 function face(){btn.classList.remove('wait');btn.classList.toggle('on',on);btn.lastChild.textContent=on?'Pause':'Play'}
 let was=0;
 function beat(now){requestAnimationFrame(beat);const dt=Math.min(.1,(now-was)/1000)||.016;was=now;const to=(x,y,sec)=>x+(y-x)*(1-Math.exp(-dt/sec));
