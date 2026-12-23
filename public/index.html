@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WTCHOUT — Norwegian house &amp; rave</title>
+<meta name="description" content="WTCHOUT is Oscar André Naas, a Norwegian house and rave producer and DJ from Hustadvika. Music, photos and booking.">
+<link rel="canonical" href="https://wtchoutmusic.com/">
+<meta property="og:title" content="WTCHOUT — Norwegian house &amp; rave"><meta property="og:description" content="WTCHOUT is Oscar André Naas, a Norwegian house and rave producer and DJ from Hustadvika. Music, photos and booking."><meta property="og:url" content="https://wtchoutmusic.com/"><meta property="og:site_name" content="WTCHOUT"><meta property="og:type" content="website">
+<meta property="og:image" content="https://wtchoutmusic.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="apple-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<a class="ring" id="ring" href="#home" aria-label="WTCHOUT, home">
+  <span id="light"><video id="film" muted loop playsinline preload="auto" poster="ring.jpg"></video><canvas id="silk" width="1260" height="1260" aria-hidden="true"></canvas></span>
+</a>
+
+<main>
+  <section id="v-home"><h1>WTCHOUT</h1></section>
+
+  <section id="v-music"><h2 class="sr">Music</h2><div class="covers" id="covers"></div></section>
+
+  <section id="v-song"><article id="song"></article></section>
+
+  <section id="v-links"><h2 class="sr">Links</h2><div>
+    <a id="mark" href="#home" aria-label="WTCHOUT, home"></a>
+    <p>Norwegian house and rave.<br>Two moods, one world.</p>
+    <div id="latest"></div>
+    <h3>Listen</h3><ul class="rows" id="listen"></ul>
+    <h3>Follow</h3><ul class="rows" id="follow"></ul>
+  </div></section>
+
+  <section id="v-photos" tabindex="0" aria-label="Photos"><h2 class="sr">Photos</h2><div id="shots"></div></section>
+
+  <section id="v-info" tabindex="0" aria-label="Info">
+    <article>
+      <img src="img/portrait.jpg" alt="Oscar André Naas, smiling in sunlight" width="800" height="1200">
+      <div>
+        <h2>Oscar André Naas</h2>
+        <p>WTCHOUT is a producer and DJ from Hustadvika, on the west coast of Norway. Self-taught since 15, he builds house and rave tracks made for the floor: bouncy, raw and built around big club drops.</p>
+        <p>His early releases climbed past a few million streams. Today the core is dark, high-energy dance music with a foot in both UK house and rave.</p>
+        <p>He also experiments further out, blending meditative, ambient sounds with drum &amp; bass.</p>
+        <ul>
+        <li><a href="https://open.spotify.com/artist/6DeWCj9W2OMshT5sdCJnqa">Spotify</a></li>
+        <li><a href="https://music.apple.com/no/artist/wtchout/1474091682">Apple Music</a></li>
+        <li><a href="https://soundcloud.com/wtchoutmusic">SoundCloud</a></li>
+        <li><a href="https://www.beatport.com/artist/wtchout/819182">Beatport</a></li>
+        <li><a href="https://www.instagram.com/wtchout.no">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@wtchout">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@wtchoutmusic">YouTube</a></li>
+        <li><a href="https://www.facebook.com/wtchoutmusic">Facebook</a></li>
+      </ul>
+      </div>
+    </article>
+    <article data-ring="ffa21e ff5a1e">
+      <img src="img/dusk.jpg" alt="Orange afterglow behind a dark mountain, deep blue sky above" width="1500" height="2000" loading="lazy">
+      <div>
+        <h2>Dusk</h2>
+        <p>The warm side. Sunsets, golden tones and groovy rhythms. The sound of late summer evenings, with melodies that make you stay a little longer.</p>
+        <p class="dim">House, disco, afro, minimal, rally house</p>
+      </div>
+    </article>
+    <article data-ring="4a5cff b4c6ff">
+      <img src="img/dawn.jpg" alt="Cold blue light behind the same dark mountain" width="1500" height="2000" loading="lazy">
+      <div>
+        <h2>Dawn</h2>
+        <p>The dark side. The lights go out and the bass takes over. Raw late-night energy, deep frequencies and nights that never end.</p>
+        <p class="dim">Hard house, UK garage, techno, hard techno, drum &amp; bass</p>
+      </div>
+    </article>
+    <article data-ring="ff4a5a b9c8e0">
+      <img src="img/moments-7.jpg" alt="Oscar laughing on stage at Moldejazz" width="1200" height="1881" loading="lazy">
+      <div>
+        <h2>“I don’t chase every gig, only the ones that feel right.”</h2>
+        <dl>
+          <dt>Since</dt><dd>2019</dd>
+          <dt>Releases</dt><dd><a href="#music" id="count"></a></dd>
+          <dt>Played</dt><dd>Moldejazz, Amsterdam (ADE)</dd>
+          <dt>Worked with</dt><dd id="with"></dd>
+          <dt>Follow</dt><dd><a href="#links">All links</a></dd><dt>Next room</dt><dd><a href="#booking">Book me</a></dd>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section id="v-booking"><h2 class="sr">Booking and contact</h2>
+    <ul>
+      <li><a href="mailto:wtchoutmusic@gmail.com?subject=Booking&amp;body=Festival%2C%20club%20or%20private%20event%3A%0D%0ADate%3A%0D%0APlace%3A%0D%0ADusk%2C%20Dawn%20or%20both%3A%0D%0A%0D%0A"><strong>Booking</strong><span>Festivals, clubs and private events. Worldwide, all year.</span></a></li>
+      <li><a href="mailto:wtchoutmusic@gmail.com?subject=Collab"><strong>Collabs</strong><span>Co-production, ghost work and beats.</span></a></li>
+      <li><a href="mailto:wtchoutmusic@gmail.com?subject=Hello"><strong>Contact</strong><span>Interviews, labels, press, or anything else worth a reply.</span></a></li>
+    </ul>
+    <p><a id="mail" href="mailto:wtchoutmusic@gmail.com">wtchoutmusic@gmail.com</a><button id="copy" aria-label="Copy address" title="Copy address"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></g><path class="ok" d="m4 10.5 4 4 8-9"/></svg></button><span class="sr" role="status" id="copied"></span></p>
+  </section>
+</main>
+
+<nav>
+  <button id="play"><svg viewBox="0 0 16 18" width="16" height="18" fill="currentColor" aria-hidden="true"><path class="go" d="M0 0 16 9 0 18z"/><path class="stop" d="M0 0h5v18H0zM10 0h5v18h-5z"/></svg><span>Play</span></button>
+  <a href="#home">Home</a><a href="#music">Music</a><a href="#photos">Photos</a><a href="#info">Info</a><a href="#booking">Booking<span>/contact</span></a>
+</nav>
+<script src="site.js"></script>
+<script src="silk.js"></script>
+<script src="smoke.js"></script>
+</body>
+</html>

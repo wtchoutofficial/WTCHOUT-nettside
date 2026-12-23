@@ -1,21 +1,57 @@
 import type { NextConfig } from "next";
 
+// The site is plain files in public/. Each of these has a small page of its own,
+// so a shared link shows the right title and cover before it opens the site.
+const pages = [
+  "boathouse",
+  "booking",
+  "bringing-me-joy",
+  "burn-out",
+  "crazy",
+  "dance",
+  "deepest-red",
+  "delusional",
+  "do-it",
+  "dreaming",
+  "elsk",
+  "fall-apart",
+  "guard-down",
+  "info",
+  "let-this-one-ride",
+  "links",
+  "mino",
+  "money",
+  "music",
+  "music-is-my-god",
+  "mwaki",
+  "photos",
+  "right-here",
+  "shadows",
+  "shattered-mirror",
+  "superman",
+  "tell-me",
+  "that-feeling",
+  "times-we-shared",
+  "vetle",
+  "who-am-i-to-you",
+  "wrong-for-me",
+  "you-thought-id-notice",
+];
+
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "image-cdn-fa.spotifycdn.com",
-      },
-      {
-        protocol: "https",
-        hostname: "i.scdn.co",
-      },
-      {
-        protocol: "https",
-        hostname: "i1.sndcdn.com",
-      },
-    ],
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/index.html" },
+        ...pages.map((p) => ({ source: `/${p}`, destination: `/${p}.html` })),
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  async redirects() {
+    // addresses from the old site
+    return [{ source: "/music/:slug", destination: "/:slug", permanent: true }];
   },
   async headers() {
     return [
@@ -35,6 +71,10 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
         ],
+      },
+      {
+        source: "/:dir(covers|img|fonts)/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
       },
     ];
   },
