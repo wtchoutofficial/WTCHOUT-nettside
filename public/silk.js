@@ -4,7 +4,12 @@
 const film=document.getElementById('film'),cv=document.getElementById('silk');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const file=film.canPlayType('video/mp4; codecs="avc1.64001f"')?'ring.mp4':'ring.webm';
-const play=()=>{if(!calm)film.play().catch(()=>addEventListener('pointerdown',()=>film.play(),{once:true}))};
+const play=()=>{if(!calm)film.play().catch(()=>{})};
+// the browser pauses the film while the page is hidden (another app, a locked phone, a covered window) and leaves it paused:
+// start it again as soon as the page is seen, on a touch, and check now and then in case it still stands
+const wake=()=>{if(film.src&&film.paused&&!document.hidden)play()};
+document.addEventListener('visibilitychange',wake);for(const e of['pageshow','focus','pointerdown'])addEventListener(e,wake);
+film.addEventListener('pause',()=>setTimeout(wake,300));setInterval(wake,2000);
 // a blob, so the canvas is allowed to read the picture
 fetch(file).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{film.src=URL.createObjectURL(b);play();if(!calm)start()}).catch(()=>{film.src=file;play()});
 
